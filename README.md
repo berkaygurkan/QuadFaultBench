@@ -7,7 +7,7 @@
   <a href="https://berkaygurkan.github.io/JILCFA/"><img alt="project page" src="https://img.shields.io/badge/project-page-blue"></a>
 </p>
 
-> **Code and models will be released upon acceptance.** This repository currently holds the project description and project page only. Results will be added once the scientific evaluation is complete.
+> **Code and models will be released upon acceptance.** This repository currently holds the project description and project page only; the folders below will be filled with the final code and models after acceptance. Results will be added once the scientific evaluation is complete.
 
 JILCFA is a simulation study of joint-fault adaptation for a Unitree A1 quadruped in Isaac Lab. A velocity- and yaw-tracking policy is hit by a sudden joint fault, either a joint lock (`LOCK`) or a loss of actuator torque (`ZERO_TORQUE`). Four policy families are compared: a healthy-trained policy (M0), the same policy fine-tuned under faults (M1), M1 with an additional 12-D fault-mask input (M2), and a policy conditioned on an 8-D learned latent of the fault (M3). Every comparison is repeated under four observation conditions (O-R0, O-R1, O-A, O-B) that remove contact and/or base linear-velocity information. All experiments are in simulation; no real-robot claim is made.
 
@@ -33,6 +33,21 @@ Methods are compared in matched evaluation on identical fault scenarios, separat
 | Trained models | Released upon acceptance |
 | Results | Added after the scientific evaluation is complete |
 | Project page | Available (`docs/`) |
+
+## Planned contents
+
+The folders below are empty placeholders and will be filled with the final package after acceptance.
+
+| Folder | Contents (after acceptance) |
+|---|---|
+| `isaaclab_task_package/` | Isaac Lab task package: Unitree A1 environment, fault physics and observation conditions |
+| `reference/` | training, evaluation and analysis code used for the paper |
+| `tools/` | installation, model download and verification tools |
+| `models/` | trained policy checkpoints of the paper |
+| `results/` | result tables and figure data to reproduce the paper's results |
+| `requirements/` | pinned dependency specifications |
+| `tests/` | simulator-free test suite |
+| `provenance/` | checksums and source manifests binding code, models and results |
 
 ## License
 
