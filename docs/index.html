@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JILCFA: fault-adaptive locomotion for a simulated Unitree A1 quadruped</title>
+<meta name="description" content="Project page: a simulation study of joint-fault adaptation for a Unitree A1 quadruped in Isaac Lab. Manuscript in preparation. Code and models will be released upon acceptance.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>JILCFA</h1>
+    <p class="subtitle">Fault-adaptive locomotion for a simulated Unitree A1 quadruped: how fault training, a fault-mask input and a latent fault encoding behave under different observation conditions</p>
+    <p class="review-note">Manuscript in Preparation. Simulation study only.</p>
+    <div class="buttons" role="group" aria-label="Project status">
+      <span class="btn disabled" aria-disabled="true">Paper: manuscript in preparation</span>
+      <span class="btn disabled" aria-disabled="true">Code and models: released upon acceptance</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+<div class="note"><strong>Code and models will be released upon acceptance.</strong> This page currently describes the project and its study design only. Results will be added once the scientific evaluation is complete.</div>
+
+<section id="overview" aria-labelledby="ov-h">
+  <h2 id="ov-h">Overview</h2>
+  <p>This project studies how a legged robot can keep walking after a joint fault. In simulation, a Unitree A1 quadruped tracks velocity and yaw commands while one joint is suddenly locked or loses all actuator torque. Policies trained only on healthy locomotion are compared with policies fine-tuned under faults, and with variants that additionally receive the fault status or a learned latent encoding of the fault. The comparison is repeated under four conditions that remove contact and/or base linear-velocity information from the observation, to ask how much the outcome depends on those sensor signals.</p>
+</section>
+
+<section id="method" aria-labelledby="method-h">
+  <h2 id="method-h">Study design</h2>
+  <p>All experiments are in simulation (Isaac Lab) with a Unitree A1 quadruped; no real-robot result is claimed. The task is velocity-command tracking with yaw targets. Four policy families are compared:</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Method</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>M0</td><td>Healthy-trained policy, no fault training.</td></tr>
+      <tr><td>M1</td><td>M0 fine-tuned under faults.</td></tr>
+      <tr><td>M2</td><td>M1 setup plus a 12-D fault-mask input.</td></tr>
+      <tr><td>M3</td><td>Policy conditioned on an 8-D latent produced by an encoder of the fault parameters and the fault mask.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Fault physics</h3>
+  <p><strong>LOCK</strong>: a joint-specific lock. <strong>ZERO_TORQUE</strong>: the actuator output of the faulty joint is set to zero. The two fault physics are evaluated separately and are not pooled.</p>
+  <h3>Observation conditions</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Condition</th><th>Contact observation</th><th>Base linear velocity</th></tr></thead>
+    <tbody>
+      <tr><td>O-R0</td><td>live</td><td>live</td></tr>
+      <tr><td>O-R1</td><td>zeroed</td><td>live</td></tr>
+      <tr><td>O-A</td><td>live</td><td>zeroed</td></tr>
+      <tr><td>O-B</td><td>zeroed</td><td>zeroed</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Evaluation</h3>
+  <p>Matched evaluation compares the methods on identical fault scenarios, separately for each training seed and fault physics, using deterministic actions. The unit of replication across seeds is the independent training seed.</p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Manuscript in Preparation. Code and models will be released upon acceptance. License: to be announced.</p>
+  </div>
+</footer>
+</body>
+</html>
