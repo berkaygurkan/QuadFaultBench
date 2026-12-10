@@ -1,77 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JILCFA: fault-adaptive locomotion for a simulated Unitree A1 quadruped</title>
-<meta name="description" content="Project page: a simulation study of joint-fault adaptation for a Unitree A1 quadruped in Isaac Lab. Manuscript in preparation. Code and models will be released upon acceptance.">
 <meta name="robots" content="noindex">
+<meta name="description" content="JILCFA studies fault-adaptive locomotion for a simulated Unitree A1 quadruped. Manuscript in Preparation.">
+<title>JILCFA | Fault-adaptive quadruped locomotion</title>
 <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
-
-<header class="hero">
-  <div class="wrap">
-    <h1>JILCFA</h1>
-    <p class="subtitle">Fault-adaptive locomotion for a simulated Unitree A1 quadruped: how fault training, a fault-mask input and a latent fault encoding behave under different observation conditions</p>
-    <p class="review-note">Manuscript in Preparation. Simulation study only.</p>
-    <div class="buttons" role="group" aria-label="Project status">
-      <span class="btn disabled" aria-disabled="true">Paper: manuscript in preparation</span>
-      <span class="btn disabled" aria-disabled="true">Code and models: released upon acceptance</span>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="brand" href="index.html" aria-label="JILCFA home"><span aria-hidden="true">J</span> JILCFA</a>
+    <nav aria-label="Project navigation"><a href="#overview">Research</a><a href="#release">Release</a></nav>
   </div>
 </header>
-
-<main id="main">
-<div class="wrap">
-
-<div class="note"><strong>Code and models will be released upon acceptance.</strong> This page currently describes the project and its study design only. Results will be added once the scientific evaluation is complete.</div>
-
-<section id="overview" aria-labelledby="ov-h">
-  <h2 id="ov-h">Overview</h2>
-  <p>This project studies how a legged robot can keep walking after a joint fault. In simulation, a Unitree A1 quadruped tracks velocity and yaw commands while one joint is suddenly locked or loses all actuator torque. Policies trained only on healthy locomotion are compared with policies fine-tuned under faults, and with variants that additionally receive the fault status or a learned latent encoding of the fault. The comparison is repeated under four conditions that remove contact and/or base linear-velocity information from the observation, to ask how much the outcome depends on those sensor signals.</p>
-</section>
-
-<section id="method" aria-labelledby="method-h">
-  <h2 id="method-h">Study design</h2>
-  <p>All experiments are in simulation (Isaac Lab) with a Unitree A1 quadruped; no real-robot result is claimed. The task is velocity-command tracking with yaw targets. Four policy families are compared:</p>
-  <div class="tablewrap">
-  <table>
-    <thead><tr><th>Method</th><th>Description</th></tr></thead>
-    <tbody>
-      <tr><td>M0</td><td>Healthy-trained policy, no fault training.</td></tr>
-      <tr><td>M1</td><td>M0 fine-tuned under faults.</td></tr>
-      <tr><td>M2</td><td>M1 setup plus a 12-D fault-mask input.</td></tr>
-      <tr><td>M3</td><td>Policy conditioned on an 8-D latent produced by an encoder of the fault parameters and the fault mask.</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <h3>Fault physics</h3>
-  <p><strong>LOCK</strong>: a joint-specific lock. <strong>ZERO_TORQUE</strong>: the actuator output of the faulty joint is set to zero. The two fault physics are evaluated separately and are not pooled.</p>
-  <h3>Observation conditions</h3>
-  <div class="tablewrap">
-  <table>
-    <thead><tr><th>Condition</th><th>Contact observation</th><th>Base linear velocity</th></tr></thead>
-    <tbody>
-      <tr><td>O-R0</td><td>live</td><td>live</td></tr>
-      <tr><td>O-R1</td><td>zeroed</td><td>live</td></tr>
-      <tr><td>O-A</td><td>live</td><td>zeroed</td></tr>
-      <tr><td>O-B</td><td>zeroed</td><td>zeroed</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <h3>Evaluation</h3>
-  <p>Matched evaluation compares the methods on identical fault scenarios, separately for each training seed and fault physics, using deterministic actions. The unit of replication across seeds is the independent training seed.</p>
-</section>
-
-</div>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="project">
+    <div class="wrap hero-grid">
+      <div class="intro">
+        <p class="kicker">ROBOTICS RESEARCH <span aria-hidden="true">/</span> SIMULATION STUDY</p>
+        <h1 id="project">JILCFA</h1>
+        <p class="deck">Fault-adaptive locomotion for a simulated quadruped</p>
+        <p class="lead">How does a learned locomotion policy respond when a joint locks or loses actuator torque during a walk?</p>
+        <div class="actions"><a class="button" href="#overview">Explore the study <span aria-hidden="true">↓</span></a><a class="text-link" href="https://github.com/berkaygurkan/JILCFA">GitHub repository <span aria-hidden="true">↗</span></a></div>
+        <p class="status"><span aria-hidden="true"></span> Manuscript in Preparation</p>
+      </div>
+      <figure class="teaser">
+        <img src="static/img/jilcfa-teaser.svg" width="760" height="560" alt="Schematic of a four-legged robot with one joint highlighted to indicate the location of a fault." fetchpriority="high">
+        <figcaption><span>FIGURE 01</span> A single-joint fault. Conceptual illustration, not an experimental result.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section wrap" id="overview" aria-labelledby="research">
+    <div class="section-label">01 / RESEARCH</div>
+    <div class="section-body">
+      <h2 id="research">Locomotion after a joint fault</h2>
+      <p class="prose">A joint fault can compromise a quadruped’s ability to follow a motion command. JILCFA studies how policies trained with reinforcement learning respond to such faults in a simulated Unitree A1.</p>
+      <dl class="study">
+        <div><dt>Fault scenarios</dt><dd>Joint lock (<code>LOCK</code>) and loss of actuator torque (<code>ZERO_TORQUE</code>).</dd></div>
+        <div><dt>Policy comparison</dt><dd>The study compares policies with different fault-training and conditioning strategies, and examines how available observations affect the comparison.</dd></div>
+        <div><dt>Scope</dt><dd>Velocity and yaw tracking in Isaac Lab. The study does not report physical-robot validation.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="release-band" id="release" aria-labelledby="availability">
+    <div class="section wrap">
+      <div class="section-label">02 / RELEASE</div>
+      <div class="section-body">
+        <h2 id="availability">Code, models, and citation</h2>
+        <p class="prose">Code and models will be released upon acceptance. The repository currently contains the project overview and the source for this page.</p>
+        <dl class="study">
+          <div><dt>Manuscript</dt><dd>In Preparation</dd></div>
+          <div><dt>Formal citation</dt><dd>Not yet available.</dd></div>
+          <div><dt>License</dt><dd>To be announced.</dd></div>
+        </dl>
+        <a class="text-link" href="https://github.com/berkaygurkan/JILCFA">View the public repository <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <p>Manuscript in Preparation. Code and models will be released upon acceptance. License: to be announced.</p>
-  </div>
-</footer>
+<footer class="wrap footer"><a class="brand" href="index.html"><span aria-hidden="true">J</span> JILCFA</a><p>Fault-adaptive quadruped locomotion · Simulation study</p></footer>
 </body>
 </html>

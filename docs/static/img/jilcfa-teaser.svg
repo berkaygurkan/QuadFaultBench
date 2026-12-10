@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#dbe4e2"/></pattern>
+  </defs>
+  <rect width="760" height="560" fill="#edf2f0"/>
+  <rect width="760" height="560" fill="url(#grid)"/>
+  <path d="M28 72V28h44m616 0h44v44M28 488v44h44m616 0h44v-44" fill="none" stroke="#79918d" stroke-width="2"/>
+  <text x="46" y="60" fill="#245b54" font-family="system-ui,sans-serif" font-size="16" font-weight="700" letter-spacing="2">JOINT FAULT SCHEMATIC</text>
+  <g transform="translate(0 -6)">
+    <path d="M82 401 304 461 676 363 453 301Z" fill="#e2ebe8" stroke="#a8bcb6" stroke-width="1.5"/>
+    <path d="M129 388 350 449M176 376 397 436m-174-72 220 59m-172-72 219 60m-172-72 219 60m-172-72 218 60m-171-73 217 61M127 414l373-101M171 425l374-100M215 437l375-100M260 449l374-100" fill="none" stroke="#c3d2cc"/>
+    <g stroke="#344d55" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="m470 191 38 61-18 101m-137-160 22 59-25 93" stroke="#587078" stroke-width="21"/>
+      <path d="m508 252-18 101m-115-101-25 93" stroke="#adbfbf" stroke-width="9"/>
+      <path d="M471 356l25-6m-165 1 25-6" stroke-width="9"/>
+    </g>
+    <path d="M219 234 476 171 555 207 297 277Z" fill="#80999a" stroke="#142b37" stroke-width="2"/>
+    <path d="M219 234 297 277v39l-78-40Z" fill="#36545d" stroke="#142b37" stroke-width="2"/>
+    <path d="M297 277 555 207v39l-258 70Z" fill="#213b46" stroke="#142b37" stroke-width="2"/>
+    <path d="m253 233 210-51 62 27-218 58z" fill="#b8cbca" stroke="#41616a" stroke-width="1.5"/>
+    <path d="m285 231 152-38 24 10-153 40zm37 22 152-39 17 7-154 40z" fill="#799391"/>
+    <path d="m427 197 26 11m-37-8 26 11m-37-8 26 11" stroke="#526e74" stroke-width="1.5"/>
+    <path d="m300 292 255-69m-328 24 31 16" fill="none" stroke="#718e91" stroke-width="2"/>
+    <path d="m535 225 10-3v9l-10 3z" fill="#b6ded0"/>
+    <path d="M318 295 271 349l17 78m224-182 49 58-24 76" fill="none" stroke="#182e38" stroke-width="23" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M318 295 271 349l17 78m224-182 49 58-24 76" fill="none" stroke="#6a898b" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="m270 432 23-6m224-42 25-7" fill="none" stroke="#162e38" stroke-width="10" stroke-linecap="round"/>
+    <g stroke="#182e38" stroke-width="3" fill="#91ada9"><circle cx="318" cy="295" r="16"/><circle cx="512" cy="245" r="16"/><circle cx="271" cy="349" r="12"/></g>
+    <circle cx="561" cy="303" r="24" fill="#edf2f0" stroke="#146457" stroke-width="2"/>
+    <circle cx="561" cy="303" r="15" fill="#146457"/>
+    <circle cx="561" cy="303" r="5" fill="#edf2f0"/>
+    <path d="M581 290 622 257h73" fill="none" stroke="#146457" stroke-width="2"/>
+    <text x="695" y="243" text-anchor="end" fill="#165c52" font-family="system-ui,sans-serif" font-size="15" font-weight="700">FAULT SITE</text>
+  </g>
+  <path d="M49 493h24m-12-12v24" stroke="#31665d" stroke-width="1.5"/>
+  <text x="88" y="500" fill="#245b54" font-family="system-ui,sans-serif" font-size="15" letter-spacing="1">CONCEPT ILLUSTRATION</text>
+</svg>
