@@ -18,7 +18,7 @@ Two failure models distinguish restricted joint motion from loss of actuation. I
 
 ## Code and models
 
-**Code and models will be released upon acceptance.** For now, this repository contains the project description and website. The following directories are reserved for the release:
+**Code and models will be released upon acceptance.** For now, this repository hosts the project website and public demonstration media. The training and evaluation code, trained models, and underlying result data are not included. The following directories are reserved for the release:
 
 | Part of the release | Directory |
 | --- | --- |
@@ -33,7 +33,7 @@ Two failure models distinguish restricted joint motion from loss of actuation. I
 
 ## Results and demonstrations
 
-Quantitative results and locomotion videos are not public. Approved figures, tables and demonstrations will appear on the [project website](https://berkaygurkan.github.io/JILCFA/).
+The [project website](https://berkaygurkan.github.io/JILCFA/) shows selected figures and videos from simulation, including a side-by-side comparison of locomotion policies. These examples illustrate behavior in specific test scenarios; they are not hardware trials.
 
 ## Citation and license
 
