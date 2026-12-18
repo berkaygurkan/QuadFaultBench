@@ -1,106 +1,70 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="JILCFA studies fault-adaptive locomotion for a simulated Unitree A1 quadruped. Manuscript in Preparation.">
-<title>JILCFA | Fault-adaptive quadruped locomotion</title>
-<link rel="stylesheet" href="static/css/style.css">
-<link rel="stylesheet" href="preview.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="mast">
-  <div class="preview-notice">Manuscript figures and illustrative simulation clips</div><div class="wrap mast-row">
-    <a class="brand" href="index.html" aria-label="JILCFA home"><span aria-hidden="true">J</span> JILCFA</a>
-    <nav aria-label="Project navigation"><a href="#overview">Research</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#release">Release</a></nav>
-  </div>
-</header>
-<main id="main" tabindex="-1">
-  <section class="hero" aria-labelledby="project">
-    <div class="wrap hero-grid">
-      <div class="intro">
-        <p class="kicker">QUADRUPED LOCOMOTION <span aria-hidden="true">/</span> SIMULATION</p>
-        <h1 id="project">JILCFA</h1>
-        <p class="deck">Fault-adaptive locomotion for a simulated quadruped</p>
-        <p class="lead">How does a learned locomotion policy respond when a joint locks or loses actuator torque during a walk?</p>
-        <div class="actions"><a class="text-link" href="#overview">Study overview <span aria-hidden="true">↓</span></a><a class="text-link" href="https://github.com/berkaygurkan/JILCFA">GitHub repository <span aria-hidden="true">↗</span></a></div>
-        <p class="status"><span aria-hidden="true"></span> Manuscript in Preparation</p>
-      </div>
-      <figure class="teaser"><img src="static/media/video/lock-forward.jpg" alt="Four Isaac Lab views comparing policies M0 through M3 in a joint-lock showcase." width="960" height="540" fetchpriority="high"><figcaption><span>SIMULATION</span> M0–M3 during an illustrative joint-lock trial. Single scenario; not a population result. <a href="#comparison">Compare M0 and M1</a>.</figcaption></figure>
-    </div>
-  </section>
-  <section class="section wrap preview-section" id="overview" aria-labelledby="overview-title">
-    <div class="section-label">01 / STUDY</div>
-    <div class="section-body">
-      <h2 id="overview-title">Research overview</h2>
-      <p class="prose">JILCFA studies how reinforcement-learning policies respond to sudden joint faults in a simulated Unitree A1. The task is to track velocity and yaw commands when a joint either locks or loses active actuator torque.</p>
-      <p>The study asks how fault exposure during training and the information available at inference affect the response. The experiments are in Isaac Lab; no hardware validation is reported.</p>
-      <p class="note">The manuscript is in preparation. This page presents selected draft figures and illustrative simulations.</p>
-    </div>
-  </section>
-  <section class="section wrap preview-section" id="methods" aria-labelledby="methods-title">
-    <div class="section-label">02 / METHODS</div>
-    <div class="section-body">
-      <h2 id="methods-title">Methods and experimental setup</h2>
-      <p class="prose">The architecture distinguishes ordinary observations, supplied fault information, and fault context inferred from observation history. Joint lock and loss of active torque are separate fault regimes.</p>
-<figure class="paper-figure"><a class="figure-link" href="static/media/figures/fig_system_architecture.png" target="_blank" rel="noopener" aria-label="Open full-size image: System architecture showing the two fault regimes, policy information pathways, and the actor–critic loop."><img src="static/media/figures/fig_system_architecture.png" alt="System architecture showing the two fault regimes, policy information pathways, and the actor–critic loop." width="2260" height="798" loading="lazy" decoding="async"></a><figcaption><strong>Paper Figure 1.</strong> Fault regimes, observation conditions, and policy information boundaries. The estimator pathways do not receive fault-oracle input at inference.</figcaption></figure>
-    </div>
-  </section>
-  <section class="section wrap preview-section" id="demos" aria-labelledby="demos-title">
-    <div class="section-label">03 / DEMONSTRATIONS</div>
-    <div class="section-body">
-      <h2 id="demos-title">Locomotion demonstrations</h2>
-      <p class="prose">These existing Isaac Lab renders show individual scenarios, not aggregate performance. The healthy reference is from a separate run and is not a matched control for the lock clips.</p>
-      <figure class="compare paper-video" id="comparison" hidden>
-        <div class="compare-labels"><span><b>M0</b> · Healthy-trained baseline</span><span><b>M1</b> · Fault-trained</span></div>
-        <div class="compare-viewport">
-          <canvas width="960" height="540" role="img" aria-label="Split view of the M0 and M1 simulations. At eight seconds, the baseline panel holds its terminal frame while M1 continues."></canvas>
-          <img class="compare-poster" hidden src="static/media/video/lock-compare-8.jpg" alt="">
-          <span class="compare-divider" aria-hidden="true"><b>‹ ›</b></span>
-          <input class="compare-reveal" type="range" min="0" max="100" value="50" aria-label="Reveal M0 on the left or M1 on the right">
-        </div>
-        <div class="compare-toolbar">
-          <button class="compare-play" type="button">Play</button>
-          <button class="compare-restart" type="button">Replay from start</button>
-          <input class="compare-seek" type="range" min="0" max="20" step="0.1" value="8" aria-label="Playback time">
-          <span class="compare-clock" aria-hidden="true">8.0 / 20.0 s</span>
-        </div>
-        <p class="compare-status" role="status"></p>
-        <figcaption><strong>Interactive comparison · forward command, joint lock.</strong> Drag the divider or use the arrow keys. Both panels come from one video; after M0 falls, its panel holds the last frame while M1 continues. This is one illustrative scenario.</figcaption>
-        <video class="compare-source" hidden muted playsinline preload="none" data-source="static/media/video/lock-forward.mp4"></video>
-      </figure>
-      <div class="pair"><figure class="paper-video"><video controls playsinline preload="none" width="960" height="540" poster="static/media/video/lock-forward.jpg" aria-label="Joint lock: forward command" src="static/media/video/lock-forward.mp4"></video><figcaption><strong>Joint lock: forward command.</strong> Four-policy comparison for a single scenario.</figcaption></figure><figure class="paper-video"><video controls playsinline preload="none" width="960" height="540" poster="static/media/video/lock-backward-yaw.jpg" aria-label="Joint lock: backward and yaw command" src="static/media/video/lock-backward-yaw.mp4"></video><figcaption><strong>Joint lock: backward and yaw command.</strong> Four-policy comparison for a different command in the lock showcase.</figcaption></figure></div>
-      <details class="details"><summary>Healthy walking reference</summary><figure class="paper-video"><video controls playsinline preload="none" width="960" height="540" poster="static/media/video/healthy-reference.jpg" aria-label="Healthy reference" src="static/media/video/healthy-reference.mp4"></video><figcaption><strong>Healthy reference.</strong> Separate illustrative M0 simulation without a joint fault.</figcaption></figure></details>
-      <h3>Diagnostic snapshots</h3>
-      <p>Policy order, left to right: M0, M1, M2, M3. Both rows are from the same diagnostic scenario shown in the gait figure.</p>
-      <figure class="timesteps"><div><span>Fault onset · 5.00 s</span><img src="static/media/figures/r4_rrcalf_onset_step250.png" alt="Side views of M0 through M3 at fault onset." width="3840" height="346" loading="lazy" decoding="async"></div><div><span>M0 termination · 6.90 s</span><img src="static/media/figures/r4_rrcalf_M0terminal_step345.png" alt="Side views of all four policies at the same time as the M0 termination." width="3840" height="346" loading="lazy" decoding="async"></div><figcaption>Single illustrative episode outside the matched evaluation population. These images are not the same recording as the forward showcase above.</figcaption></figure>
-    </div>
-  </section>
-  <section class="section wrap preview-section" id="results" aria-labelledby="results-title">
-    <div class="section-label">04 / RESULTS</div>
-    <div class="section-body">
-      <h2 id="results-title">Quantitative results</h2>
-      <p class="prose">These figures are from the current manuscript draft. The five-training-seed panels are a descriptive extension, separate from the three-seed primary protocol. Evaluation episodes are not independent training replications. All results are from simulation.</p>
-      <h3>Survival and command tracking</h3><figure class="paper-figure"><a class="figure-link" href="static/media/figures/fig_results_survival_tracking.png" target="_blank" rel="noopener" aria-label="Open full-size image: Separate Lock and Zero Torque panels for survival and longitudinal, lateral and yaw tracking errors."><img src="static/media/figures/fig_results_survival_tracking.png" alt="Separate Lock and Zero Torque panels for survival and longitudinal, lateral and yaw tracking errors." width="2163" height="1320" loading="lazy" decoding="async"></a><figcaption><strong>Paper Figure 2.</strong> Survival includes pre-onset failures; post-onset tracking errors use eligible trajectories. The RMSE panels use logarithmic axes.</figcaption></figure>
-      <h3>Sensitivity by joint family</h3><figure class="paper-figure"><a class="figure-link" href="static/media/figures/fig_results_joint_command_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size image: Matrix of survival and tracking outcomes for hip, thigh, and calf faults, across observation conditions and policies."><img src="static/media/figures/fig_results_joint_command_sensitivity.png" alt="Matrix of survival and tracking outcomes for hip, thigh, and calf faults, across observation conditions and policies." width="2159" height="1265" loading="lazy" decoding="async"></a><figcaption><strong>Paper Figure 3.</strong> Survival, longitudinal tracking error and yaw-rate error are shown separately. Enlarge the matrix to read individual values.</figcaption></figure>
-      <h3>Mechanical work and cost of transport</h3><figure class="paper-figure"><a class="figure-link" href="static/media/figures/fig_results_energy_cot.png" target="_blank" rel="noopener" aria-label="Open full-size image: Positive mechanical joint power and mechanical cost of transport by policy, observation condition, and fault type."><img src="static/media/figures/fig_results_energy_cot.png" alt="Positive mechanical joint power and mechanical cost of transport by policy, observation condition, and fault type." width="2163" height="1115" loading="lazy" decoding="async"></a><figcaption><strong>Paper Figure 4.</strong> Actuator mechanics in simulation, not battery or electrical consumption. The cost-of-transport panel applies a minimum path-length criterion.</figcaption></figure>
-      <h3>Contact timing and load distribution</h3><figure class="paper-figure"><a class="figure-link" href="static/media/figures/fig_results_gait_adaptation.png" target="_blank" rel="noopener" aria-label="Open full-size image: Diagnostic snapshots and contact traces, plus population panels for duty factor and vertical load distribution."><img src="static/media/figures/fig_results_gait_adaptation.png" alt="Diagnostic snapshots and contact traces, plus population panels for duty factor and vertical load distribution." width="2177" height="2230" loading="lazy" decoding="async"></a><figcaption><strong>Paper Figure 5.</strong> The example trace is separate from population results. Duty factor measures contact timing; vertical load share measures relative force distribution.</figcaption></figure>
-    </div>
-  </section>
-  <section class="section wrap preview-section" id="release" aria-labelledby="release-title">
-    <div class="section-label">05 / RESOURCES</div>
-    <div class="section-body">
-      <h2 id="release-title">Code, supplementary material, and citation</h2>
-      <p class="prose">Code and models will be released upon acceptance. The public repository currently contains the project description.</p>
-      <p><a class="summary-link" href="https://github.com/berkaygurkan/JILCFA">View the GitHub repository</a></p>
-      <details class="details"><summary>Publication materials</summary><p>Manuscript and citation details will be added when available. Code and models will be released upon acceptance.</p></details>
-      <p class="note">Formal citation is not yet available. License: To be announced.</p>
-    </div>
-  </section>
+<link rel="icon" href="assets/original.svg" type="image/svg+xml">
+<title>QuadFaultBench · Fault information in quadrupedal locomotion</title>
+<meta name="description" content="A simulation benchmark comparing six policies under single-joint Lock and Zero Torque faults on a Unitree A1.">
+<link rel="stylesheet" href="main.css"><script defer src="records.js"></script><script defer src="main.js"></script></head>
+<body><a class="skip" href="#project">Skip to content</a><header><a class="brand" href="#project"><img width="36" height="30" src="assets/original.svg" alt="">QuadFaultBench</a>
+<nav><a href="#demos">Replay</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#release">Release</a></nav>
+<a href="https://github.com/berkaygurkan/QuadFaultBench">GitHub ↗</a></header>
+<main id="project"><div id="overview">
+<h1>The Value of Fault Information in Reinforcement Learning-Based Fault-Tolerant Quadrupedal Locomotion</h1>
+<div class="people"><a href="https://orcid.org/0000-0001-8445-5536">Berkay Gürkan¹</a><a href="https://orcid.org/0000-0001-8946-6664">Abdurrahman Yılmaz²</a><a href="https://orcid.org/0000-0001-6315-8540">Muhammet Garip¹</a></div>
+<div class="schools"><span>¹ Yildiz Technical University</span><span>² Istanbul Technical University</span><a href="mailto:bgurkan@yildiz.edu.tr">Correspondence ↗</a></div>
+</div>
+<div id="demos">
+<div id="comparison">
+<div class="toolbar">
+<button id="browse" aria-expanded="false" aria-controls="picker"><svg viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg><span></span>⌄</button>
+<span id="joint"></span>
+<div class="tools">
+<button id="hud" aria-pressed="true"><i></i>HUD</button>
+<select id="metric" aria-label="HUD measurement"><option>Body sway</option><option>Joint power</option><option>Step rate</option><option>Foot contact</option><option>Forward speed</option><option>Yaw rate</option></select>
+<select id="second" aria-label="Second HUD measurement" title="Add a second measurement or choose the first option to remove it"><option value="">+ Add metric</option></select>
+<button id="expand" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 20 20"><path d="M2 8V2H8M12 2H18V8M2 12V18H8M12 18H18V12"/></svg></button>
+<button id="collapse" aria-expanded="true" title="Close replay" aria-label="Close replay">×</button></div>
+</div>
+<div id="deck"><div id="scene">
+<div id="frame"><video muted playsinline preload="metadata" poster="assets/poster/E.jpg" aria-label="Simulated Unitree A1 policy comparison"></video></div>
+<div id="panes"></div><div id="error" hidden>Video unavailable. Select another clip.</div>
+</div>
+<div class="transport">
+<button id="play" aria-label="Play"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M5 3L17 10L5 17Z"/></svg></button>
+<time>0.00 s</time><div class="track"><input aria-label="Seek within clip" type="range" min="0" max="19" value="0" step=".01"><i></i></div>
+<button id="fault" title="Replay from one second before the fault"></button>
+<select id="speed" aria-label="Playback speed"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option></select></div>
+<div class="foot"><span id="state"></span><span id="info"></span></div>
+</div>
+<div id="picker" hidden><div class="top"><strong>Choose a simulation</strong><button aria-label="Close selection">×</button></div><div id="clips"></div></div>
+</div>
+<p id="limit"></p>
+</div>
+<section id="methods"><h2>Methods</h2>
+<p>We compared six policy configurations for a simulated Unitree A1 on flat ground. In each fault trial, one joint fails mid-episode. We also tested every final policy without faults. <b>Lock</b> restricts its target angle with finite torque. <b>Zero Torque</b> removes active torque while the joint can still move.</p>
+<dl><dt>M0 · Healthy</dt><dd>Trained on fault-free locomotion.</dd><dt>M1 · Blind</dt><dd>Trained with randomized faults, without a fault signal.</dd><dt>M2 · Fault mask</dt><dd>Receives the true identity of the faulty joint.</dd><dt>M3 · Latent context</dt><dd>Receives an eight-dimensional encoding of privileged inputs.</dd><dt>Two students</dt><dd>Estimate the mask or latent context from 50 observations (one second) and feed it to the frozen teacher actor.</dd></dl>
+<figure id="architecture"></figure>
+<h3>Matched evaluation</h3>
+<p>The four base policies (M0–M3) use PPO with the same 13-term reward. The simulator runs at 200 Hz and policies act at 50 Hz. </p><p>Four observation conditions retain or withhold foot contacts and base linear velocity independently. Within each failure type, observation condition and training seed, policies share initial states, commands and scheduled onset times. We tested 18 velocity commands across 12 joints with four repetitions each. Lock adds seven target angles per joint.</p>
+<div class="reading"><span>Five training seeds</span><span>6,048 Lock trials per policy</span><span>864 Zero Torque trials per policy</span></div>
+<div id="protocol"></div>
+</section>
+<section id="results"><h2>Results</h2><h3>Survival and command tracking</h3>
+<p>With full observations, the blind policy finished more than 98% of trials under both faults. It received more training updates than the healthy reference. The survival difference reflects the entire training package.</p>
+<div class="compare"><div><h3>20 s survival · %</h3><table><caption class="sr">20-second survival with full observations (%)</caption><thead><tr><th scope="col">Policy</th><th scope="col">Lock</th><th scope="col">Zero Torque</th></tr></thead><tbody><tr><th scope="row">M0</th><td>53.9</td><td>18.2</td></tr><tr><th scope="row">M1</th><td>98.3</td><td>98.1</td></tr></tbody></table></div>
+<div><h3>Zero Torque · after onset</h3><table><caption class="sr">Zero Torque outcomes with full observations</caption><thead><tr><th scope="col">Policy</th><th scope="col">Yaw-rate RMSE<br>rad/s</th><th scope="col">Positive power<br>W</th></tr></thead><tbody><tr><th scope="row">M1</th><td>0.142</td><td>31.10</td></tr><tr><th scope="row">M2</th><td>0.060</td><td>19.46</td></tr><tr><th scope="row">M3</th><td>0.061</td><td>19.90</td></tr></tbody></table></div></div>
+<p class="note">Draft results · Five-seed means with full observations. Survival includes all scheduled episodes. We computed yaw-rate RMSE and positive mechanical power for each eligible episode from onset until termination. Power measures work at the joints. Battery draw was not measured.</p>
+<div id="figures"></div>
+<h3>How much do the students retain?</h3>
+<p>Both students performed worse than their teachers on every metric. The mask student lost less than the latent-context student. Under Zero Torque, the mask student tracked yaw more accurately than the blind policy in all four observation conditions. The two student packages differ in more than the estimation target.</p>
+<div class="filters"><select id="physics" aria-label="Failure type"><option>Lock</option><option selected>Zero Torque</option></select><select id="obs" aria-label="Observation condition"><option>Contact + velocity</option><option>Velocity only</option><option>Contact only</option><option>Neither input</option></select></div>
+<table id="students"><caption class="sr">Teacher and student means by observation and failure type</caption><thead><tr><th scope="col">Metric</th><th scope="col">M2 → student</th><th scope="col">M3 → student</th></tr></thead><tbody></tbody></table>
+<p class="note">Table 4 · Five-seed means over each policy’s eligible episodes. Cost of transport requires at least 0.10 m of travel.</p>
+<div id="source"></div>
+<h3>Fault-free retention</h3><p>The Zero-Torque-trained blind policy completed every fault-free episode, yet used 10.16–15.54 W more positive mechanical power than M0 across observation conditions. The policy with the true fault mask did not show this penalty.</p>
+<h3>Scope and limitations</h3><p>These results cover simulated single-joint failures on flat ground. We did not evaluate hardware, noisy sensing or simultaneous faults. The 95% intervals are nominal, with no adjustment for multiple comparisons.</p>
+</section>
+<section id="release"><h2>Release</h2><p>The manuscript is in preparation. The <a href="https://github.com/berkaygurkan/QuadFaultBench">project repository ↗</a> hosts the website and simulation examples. We plan to release the training and evaluation code and trained policies upon acceptance.</p><p class="note">Citation details and licensing terms are pending.</p></section>
 </main>
-<footer class="wrap footer"><a class="brand" href="index.html"><span aria-hidden="true">J</span> JILCFA</a><p>Fault-adaptive quadruped locomotion · Simulation study</p></footer>
-<script src="compare.js" defer></script>
-</body>
-</html>
+<dialog><div class="top"><strong></strong><button aria-label="Close figure">×</button></div><div class="zoom"><img alt=""></div></dialog>
+</body></html>
