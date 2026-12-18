@@ -6,7 +6,11 @@
 
 ¹ Yildiz Technical University · ² Istanbul Technical University
 
-Manuscript in preparation · [Project website](https://berkaygurkan.github.io/QuadFaultBench/) · [Replay simulations](https://berkaygurkan.github.io/QuadFaultBench/#demos) · [Results](https://berkaygurkan.github.io/QuadFaultBench/#results) · [Contact](mailto:bgurkan@yildiz.edu.tr)
+[![Paper under review](docs/static/img/badge-status.svg)](https://berkaygurkan.github.io/QuadFaultBench/#release) [![Code to be released upon acceptance](docs/static/img/badge-code.svg)](#code-and-models) [![Project page](docs/static/img/badge-site.svg)](https://berkaygurkan.github.io/QuadFaultBench/)
+
+**The manuscript is under review and has not yet been published.**
+
+[Replay simulations](https://berkaygurkan.github.io/QuadFaultBench/#demos) · [Results](https://berkaygurkan.github.io/QuadFaultBench/#results) · [Contact](mailto:bgurkan@yildiz.edu.tr)
 
 How much does knowing which joint failed help a quadruped follow a command? We study this question on a simulated Unitree A1 in Isaac Lab. Under **Lock**, the controller restricts the target angle with finite torque. Under **Zero Torque**, the actuator stops applying torque and the joint remains free to move.
 

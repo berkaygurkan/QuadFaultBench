@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="24" viewBox="0 0 216 24" role="img" aria-labelledby="title">
+  <title id="title">code · release upon acceptance</title>
+  <rect width="216" height="24" rx="4" fill="#253646"/>
+  <path d="M48 0H212q4 0 4 4v16q0 4-4 4H48Z" fill="#dce4ec"/>
+  <g font-family="Verdana,Arial,sans-serif" font-size="11.5" text-anchor="middle" fill="#fff">
+    <text x="24" y="16">code</text>
+    <text x="132" y="16" fill="#142431">release upon acceptance</text>
+  </g>
+</svg>
