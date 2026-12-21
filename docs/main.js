@@ -42,6 +42,7 @@ function menu(on){
 }
 $('#browse').onclick=()=>menu(picker.hidden)
 $('#picker button').onclick=()=>menu(false)
+const firstClip = 'E'
 for(const group of catalog.scenarios)for(const variant of group.variants){
  const c=clips[variant.id]={...group,...variant}
  c.label=c.label.replace('No sensing','No contact or velocity').replace(/^X[123] · /,'')
@@ -53,7 +54,8 @@ for(const group of catalog.scenarios)for(const variant of group.variants){
  b.dataset.id=c.id
  b.innerHTML='<div class="thumb"><img alt="" src="assets/poster/'+c.id+'.jpg"></div><span>'+c.title+'</span><small>'+detail+'</small>'
  b.onclick=()=>{menu(false);load(c.id)}
- $('#clips').append(b)
+ if(c.id===firstClip)$('#clips').prepend(b)
+ else $('#clips').append(b)
 }
 function load(id){
  video.pause();focusPane(-1)
@@ -165,13 +167,14 @@ document.addEventListener('keydown',e=>{
  else if(box.classList.contains('wide'))leaveFull()
  else if(focusIndex>=0)focusPane(-1)
 })
-load('E')
+load(firstClip)
 const modal=$('dialog')
 const sizes={"fig5": [2600, 1564], "fig4": [2600, 1130], "fig1": [2600, 1064], "fig3": [2600, 1524], "fig2": [2600, 1587], "table4": [2670, 1375], "table1": [2670, 1070], "table2": [2670, 1035], "table3": [1325, 855]}
 function figure(parent,file,title,caption){
  const [w,h]=sizes[file]
+ const version = file==='fig2' || file==='table2' ? '?v=rev024' : ''
  const f=document.createElement('div')
- f.innerHTML='<button class="picture" aria-label="Enlarge '+title+'"><img width="'+w+'" height="'+h+'" loading="lazy"  alt="'+title+'" src="assets/'+file+'.png"></button><p class="note"><b>'+title+'</b> '+caption+'</p>'
+ f.innerHTML='<button class="picture" aria-label="Enlarge '+title+'"><img width="'+w+'" height="'+h+'" loading="lazy"  alt="'+title+'" src="assets/'+file+'.png'+version+'"></button><p class="note"><b>'+title+'</b> '+caption+'</p>'
  f.querySelector('button').onclick=()=>{
   $('dialog strong').textContent=title
   $('dialog img').src=f.querySelector('img').src
@@ -195,7 +198,7 @@ source('#protocol',2,'Reward and fixed settings')
 source('#protocol',3,'Training curriculum')
 source('#source',4,'Original teacher and student comparisons')
 const findings=[
- ['Survival and tracking','Under Zero Torque, both oracle policies tracked yaw rate more closely than M1 in all four observation conditions.'],
+ ['Survival and tracking','Panels a and e use two axis breaks to show survival near 100%. The dashed line marks 100%. Tracking errors use logarithmic scales. Dots show individual seeds, hollow symbols show means and whiskers show nominal 95% intervals, which can extend above 100%.'],
  ['Joint sensitivity','The yaw-rate advantage under Zero Torque was largest for hip faults.'],
  ['Mechanical cost','M0 often fell early. Its shorter trajectories make low mechanical power difficult to interpret.'],
  ['Gait adaptation','The blind policy took faster steps with shorter stance than the oracles. Shorter stance was already present before onset.']]

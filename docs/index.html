@@ -4,7 +4,7 @@
 <link rel="icon" href="assets/original.svg" type="image/svg+xml">
 <title>QuadFaultBench · Fault information in quadrupedal locomotion</title>
 <meta name="description" content="A simulation benchmark comparing six policies under single-joint Lock and Zero Torque faults on a Unitree A1.">
-<link rel="stylesheet" href="main.css"><script defer src="records.js"></script><script defer src="main.js"></script></head>
+<link rel="stylesheet" href="main.css"><script defer src="records.js"></script><script defer src="main.js?v=rev024"></script></head>
 <body><a class="skip" href="#project">Skip to content</a><header><a class="brand" href="#project"><img width="36" height="30" src="assets/original.svg" alt="">QuadFaultBench</a>
 <nav><a href="#demos">Replay</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#release">Release</a></nav>
 <a href="https://github.com/berkaygurkan/QuadFaultBench">GitHub ↗</a></header>
@@ -50,9 +50,10 @@
 <div id="protocol"></div>
 </section>
 <section id="results"><h2>Results</h2><h3>Survival and command tracking</h3>
-<p>With full observations, the blind policy finished more than 98% of trials under both faults. It received more training updates than the healthy reference. The survival difference reflects the entire training package.</p>
+<p>With full observations, the blind policy finished more than 98% of trials under both faults. Without base velocity, both blind and oracle policies tracked commands less accurately. It received more training updates than the healthy reference. The survival difference reflects the entire training package.</p>
 <div class="compare"><div><h3>20 s survival · %</h3><table><caption class="sr">20-second survival with full observations (%)</caption><thead><tr><th scope="col">Policy</th><th scope="col">Lock</th><th scope="col">Zero Torque</th></tr></thead><tbody><tr><th scope="row">M0</th><td>53.9</td><td>18.2</td></tr><tr><th scope="row">M1</th><td>98.3</td><td>98.1</td></tr></tbody></table></div>
 <div><h3>Zero Torque · after onset</h3><table><caption class="sr">Zero Torque outcomes with full observations</caption><thead><tr><th scope="col">Policy</th><th scope="col">Yaw-rate RMSE<br>rad/s</th><th scope="col">Positive power<br>W</th></tr></thead><tbody><tr><th scope="row">M1</th><td>0.142</td><td>31.10</td></tr><tr><th scope="row">M2</th><td>0.060</td><td>19.46</td></tr><tr><th scope="row">M3</th><td>0.061</td><td>19.90</td></tr></tbody></table></div></div>
+<p>With full observations under Zero Torque, M2 and M3 reduced yaw-rate RMSE by 58% and 57%, respectively, compared with M1. They used 37% and 36% less positive mechanical power, respectively.</p>
 <p class="note">Draft results · Five-seed means with full observations. Survival includes all scheduled episodes. We computed yaw-rate RMSE and positive mechanical power for each eligible episode from onset until termination. Power measures work at the joints. Battery draw was not measured.</p>
 <div id="figures"></div>
 <h3>How much do the students retain?</h3>
@@ -61,7 +62,7 @@
 <table id="students"><caption class="sr">Teacher and student means by observation and failure type</caption><thead><tr><th scope="col">Metric</th><th scope="col">M2 → student</th><th scope="col">M3 → student</th></tr></thead><tbody></tbody></table>
 <p class="note">Table 4 · Five-seed means over each policy’s eligible episodes. Cost of transport requires at least 0.10 m of travel.</p>
 <div id="source"></div>
-<h3>Fault-free retention</h3><p>The Zero-Torque-trained blind policy completed every fault-free episode, yet used 10.16–15.54 W more positive mechanical power than M0 across observation conditions. The policy with the true fault mask did not show this penalty.</p>
+<h3>Fault-free retention</h3><p>The blind policy trained under Zero Torque completed every fault-free episode but used 72% to 103% more positive mechanical power than M0 across the four observation conditions. Neither oracle policy showed this penalty.</p>
 <h3>Scope and limitations</h3><p>These results cover simulated single-joint failures on flat ground. We did not evaluate hardware, noisy sensing or simultaneous faults. The 95% intervals are nominal, with no adjustment for multiple comparisons.</p>
 </section>
 <section id="release"><h2>Release</h2><p>The manuscript is under review and has not yet been published. The <a href="https://github.com/berkaygurkan/QuadFaultBench">project repository ↗</a> hosts the website and simulation examples. We plan to release the training and evaluation code and trained policies upon acceptance.</p><p class="note">Citation details and licensing terms are pending.</p></section>

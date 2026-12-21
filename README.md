@@ -41,6 +41,10 @@ With full observations, the fraction of scheduled episodes reaching 20 seconds i
 
 Five-seed means under Zero Torque with full observations. Power measures positive mechanical joint work per second. The explicit-mask student tracked yaw rate more closely than M1 under Zero Torque in all four observation conditions. Both students performed worse than their teachers.
 
+With full observations under Zero Torque, M2 and M3 reduced yaw-rate RMSE by 58% and 57%, respectively, compared with M1. They used 37% and 36% less positive mechanical power, respectively.
+
+The blind policy trained under Zero Torque completed every fault-free episode but used 72% to 103% more positive mechanical power than M0 across the four observation conditions. Neither oracle policy showed this penalty.
+
 ## Code and models
 
 **Code and models will be released upon acceptance.** For now, this repository hosts the project website and public demonstration media. The training and evaluation code, trained models, and complete underlying result data are not included. The following directories are reserved for the release:
